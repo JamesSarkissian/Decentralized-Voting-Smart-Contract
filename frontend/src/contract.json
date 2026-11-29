@@ -1,6 +1,6 @@
 {
-  "address": null,
-  "chainId": 31337,
+  "address": "0x66330dB1a0D37Da97ccaf2b7712fA53f5CDbFeCe",
+  "chainId": 11155111,
   "abi": [
     {
       "inputs": [
