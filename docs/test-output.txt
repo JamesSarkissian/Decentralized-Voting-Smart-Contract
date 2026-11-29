@@ -1,0 +1,49 @@
+  Voting
+    Deployment and roles
+      ✔ makes the deployer and the extra admins admins (52ms)
+      ✔ rejects the zero address as an extra admin
+      ✔ lets the default admin grant ADMIN_ROLE to another wallet
+      ✔ does not let a non-admin grant roles
+    Voter registration
+      ✔ registers a voter and emits VoterRegistered
+      ✔ lets a second admin register voters
+      ✔ registers voters in a batch
+      ✔ rejects batches larger than MAX_BATCH (768ms)
+      ✔ rejects non-admins registering voters
+      ✔ rejects registering the same voter twice
+      ✔ rejects the zero address
+      ✔ removes a voter, who then cannot vote
+      ✔ rejects removing someone who is not registered
+      ✔ rejects non-admins removing voters
+    Proposals
+      ✔ creates a proposal with the right deadline and emits ProposalCreated
+      ✔ gives proposals increasing ids
+      ✔ rejects non-admins creating proposals
+      ✔ rejects an empty description
+      ✔ rejects a zero or too-long duration
+      ✔ reverts reads of a proposal that does not exist
+    Voting
+      ✔ lets a registered voter vote and emits VoteCast
+      ✔ counts yes and no votes automatically
+      ✔ rejects unregistered voters
+      ✔ rejects admins who are not registered voters
+      ✔ rejects a second vote from the same wallet
+      ✔ lets the same wallet vote on different proposals
+      ✔ rejects votes on a proposal that does not exist
+      ✔ rejects votes at or after the deadline, and keeps the final result readable
+      ✔ still accepts a vote one second before the deadline
+      ✔ keeps a removed voter's earlier vote in the tally
+
+
+  30 passing (1s)
+
+-------------|----------|----------|----------|----------|----------------|
+File         |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+-------------|----------|----------|----------|----------|----------------|
+ contracts/  |      100 |      100 |      100 |      100 |                |
+  Voting.sol |      100 |      100 |      100 |      100 |                |
+-------------|----------|----------|----------|----------|----------------|
+All files    |      100 |      100 |      100 |      100 |                |
+-------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json
